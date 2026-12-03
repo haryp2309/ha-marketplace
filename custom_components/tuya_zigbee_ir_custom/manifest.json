@@ -4,8 +4,8 @@
   "codeowners": ["@haryp2309"],
   "config_flow": false,
   "dependencies": ["zha"],
-  "documentation": "https://github.com/haryp2309/ha-marketplace",
+  "documentation": "https://github.com/haryp2309/ha-tuya-zigbee-ir",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/haryp2309/ha-marketplace/issues",
+  "issue_tracker": "https://github.com/haryp2309/ha-tuya-zigbee-ir/issues",
   "version": "1.0.0"
 }

@@ -1,10 +1,10 @@
 # HA Tuya Zigbee IR Integration
 
-[![Validate with hassfest](https://github.com/haryp2309/ha-marketplace/actions/workflows/hassfest.yaml/badge.svg)](https://github.com/haryp2309/ha-marketplace/actions/workflows/hassfest.yaml)
-[![Validate HACS / Marketplace](https://github.com/haryp2309/ha-marketplace/actions/workflows/validate.yaml/badge.svg)](https://github.com/haryp2309/ha-marketplace/actions/workflows/validate.yaml)
-[![Lint](https://github.com/haryp2309/ha-marketplace/actions/workflows/lint.yaml/badge.svg)](https://github.com/haryp2309/ha-marketplace/actions/workflows/lint.yaml)
-[![Tests](https://github.com/haryp2309/ha-marketplace/actions/workflows/tests.yaml/badge.svg)](https://github.com/haryp2309/ha-marketplace/actions/workflows/tests.yaml)
-[![GitHub Release](https://img.shields.io/github/v/release/haryp2309/ha-marketplace)](https://github.com/haryp2309/ha-marketplace/releases)
+[![Validate with hassfest](https://github.com/haryp2309/ha-tuya-zigbee-ir/actions/workflows/hassfest.yaml/badge.svg)](https://github.com/haryp2309/ha-tuya-zigbee-ir/actions/workflows/hassfest.yaml)
+[![Validate HACS / Marketplace](https://github.com/haryp2309/ha-tuya-zigbee-ir/actions/workflows/validate.yaml/badge.svg)](https://github.com/haryp2309/ha-tuya-zigbee-ir/actions/workflows/validate.yaml)
+[![Lint](https://github.com/haryp2309/ha-tuya-zigbee-ir/actions/workflows/lint.yaml/badge.svg)](https://github.com/haryp2309/ha-tuya-zigbee-ir/actions/workflows/lint.yaml)
+[![Tests](https://github.com/haryp2309/ha-tuya-zigbee-ir/actions/workflows/tests.yaml/badge.svg)](https://github.com/haryp2309/ha-tuya-zigbee-ir/actions/workflows/tests.yaml)
+[![GitHub Release](https://img.shields.io/github/v/release/haryp2309/ha-tuya-zigbee-ir)](https://github.com/haryp2309/ha-tuya-zigbee-ir/releases)
 
 A Home Assistant Marketplace (Home Assistant 2026.11+ / HACS) custom integration that exposes Tuya/Zosung Zigbee IR controllers paired via **ZHA** (for example, [this Tuya Zigbee IR Controller on AliExpress](https://www.aliexpress.com/item/1005010549279931.html) / ZS06 / UFO-R11 / TS1201) as native Home Assistant `infrared` emitter entities.
 
@@ -21,7 +21,7 @@ It translates `InfraredCommand` raw timings into Tuya's base64 literal-block pay
 
 1. Open Home Assistant and navigate to **Settings → Marketplace**.
 2. Open the menu in the top-right corner and select **Custom repositories**.
-3. Enter `https://github.com/haryp2309/ha-marketplace` and choose **Integration** as the category.
+3. Enter `https://github.com/haryp2309/ha-tuya-zigbee-ir` and choose **Integration** as the category.
 4. Click **Add**, find **HA Tuya Zigbee IR Integration**, and select **Download**.
 5. Restart Home Assistant.
 

@@ -1,5 +1,5 @@
 [project]
-name = "ha-marketplace"
+name = "ha-tuya-zigbee-ir"
 version = "1.0.0"
 description = "Home Assistant Tuya Zigbee IR custom integration for ZHA"
 readme = "README.md"

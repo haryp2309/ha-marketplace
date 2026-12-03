@@ -1,0 +1,25 @@
+[project]
+name = "ha-marketplace"
+version = "0.1.0"
+description = "Home Assistant Marketplace custom integration"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+  "pytest-homeassistant-custom-component",
+  "ruff>=0.9",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

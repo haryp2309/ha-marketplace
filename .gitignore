@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+
+# Virtual environments & tooling caches
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment & OS
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Home Assistant local runtime artifacts
+config/.storage/
+config/home-assistant.log*
+config/home-assistant_v2.db*
+config/deps/
+config/tts/

@@ -11,5 +11,5 @@ import pytest
 def auto_enable_custom_integrations(
     enable_custom_integrations: None,
 ) -> Generator[None]:
-    """Enable loading custom_components during pytest-homeassistant-custom-component runs."""
+    """Enable loading custom_components in pytest runs."""
     yield

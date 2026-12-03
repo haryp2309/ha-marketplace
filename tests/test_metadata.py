@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import json
 import re
+import struct
 import unittest
 from pathlib import Path
 from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-INTEGRATION_DIR = ROOT_DIR / "custom_components" / "ha_marketplace"
+CUSTOM_COMPONENTS_DIR = ROOT_DIR / "custom_components"
+DOMAIN = "tuya_zigbee_ir_custom"
+INTEGRATION_DIR = CUSTOM_COMPONENTS_DIR / DOMAIN
 
 DEPRECATED_HACS_KEYS = {"render_readme", "domains", "iot_class"}
 REQUIRED_MANIFEST_KEYS = {
@@ -44,6 +47,15 @@ def _iter_strings(obj: Any) -> list[str]:
 class TestMetadata(unittest.TestCase):
     """Validate Marketplace and hassfest repository metadata."""
 
+    def test_single_integration_directory(self) -> None:
+        """HACS/Marketplace requires exactly one integration directory."""
+        subdirs = [
+            path.name
+            for path in CUSTOM_COMPONENTS_DIR.iterdir()
+            if path.is_dir() and path.name != "__pycache__"
+        ]
+        self.assertEqual(subdirs, [DOMAIN])
+
     def test_hacs_json(self) -> None:
         """Verify hacs.json exists, has a name, and uses no deprecated keys."""
         hacs_path = ROOT_DIR / "hacs.json"
@@ -62,12 +74,14 @@ class TestMetadata(unittest.TestCase):
         )
 
     def test_manifest_json(self) -> None:
-        """Verify manifest.json required fields, semver, and hassfest key order."""
+        """Verify manifest.json required fields, ZHA dep, and hassfest key order."""
         manifest_path = INTEGRATION_DIR / "manifest.json"
         self.assertTrue(manifest_path.is_file(), "manifest.json must exist")
 
         data = json.loads(manifest_path.read_text(encoding="utf-8"))
         self.assertIsInstance(data, dict)
+        self.assertEqual(data.get("domain"), DOMAIN)
+        self.assertIn("zha", data.get("dependencies", []))
 
         missing = REQUIRED_MANIFEST_KEYS - set(data.keys())
         self.assertEqual(missing, set(), f"Missing manifest keys: {sorted(missing)}")
@@ -89,10 +103,23 @@ class TestMetadata(unittest.TestCase):
             "manifest.json version must follow semantic versioning",
         )
 
-    def test_translations_parity(self) -> None:
-        """Verify strings.json and translations/en.json match without Core refs."""
+    def test_brand_icon_png(self) -> None:
+        """Verify local brand/icon.png exists and is a valid 256x256 PNG."""
+        icon_path = INTEGRATION_DIR / "brand" / "icon.png"
+        self.assertTrue(icon_path.is_file(), "brand/icon.png must exist")
+
+        header = icon_path.read_bytes()[:24]
+        self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
+        width, height = struct.unpack("!II", header[16:24])
+        self.assertEqual((width, height), (256, 256))
+
+    def test_translations_parity_if_present(self) -> None:
+        """Verify strings.json and translations/en.json match when present."""
         strings_path = INTEGRATION_DIR / "strings.json"
         en_path = INTEGRATION_DIR / "translations" / "en.json"
+
+        if not strings_path.exists() and not en_path.exists():
+            return
 
         self.assertTrue(strings_path.is_file(), "strings.json must exist")
         self.assertTrue(en_path.is_file(), "translations/en.json must exist")

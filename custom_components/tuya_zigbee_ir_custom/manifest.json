@@ -1,12 +1,11 @@
 {
-  "domain": "ha_marketplace",
-  "name": "HA Marketplace",
+  "domain": "tuya_zigbee_ir_custom",
+  "name": "HA Tuya Zigbee IR Integration",
   "codeowners": ["@haryp2309"],
-  "config_flow": true,
+  "config_flow": false,
+  "dependencies": ["zha"],
   "documentation": "https://github.com/haryp2309/ha-marketplace",
-  "integration_type": "hub",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/haryp2309/ha-marketplace/issues",
-  "requirements": [],
-  "version": "0.1.0"
+  "version": "1.0.0"
 }

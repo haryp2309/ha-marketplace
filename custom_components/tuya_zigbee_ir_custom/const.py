@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "tuya_zigbee_ir_custom"
+ZHA_DOMAIN = "zha"
 CONF_IEEE = "ieee"
 DEFAULT_NAME = "Tuya IR"
 

@@ -7,7 +7,6 @@ from typing import Any
 
 import voluptuous as vol
 from homeassistant.components.infrared import InfraredCommand, InfraredEntity
-from homeassistant.components.zha.const import DOMAIN as ZHA_DOMAIN
 from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
@@ -20,6 +19,7 @@ from .const import (
     DEFAULT_ENDPOINT_ID,
     DEFAULT_NAME,
     DOMAIN,
+    ZHA_DOMAIN,
     ZOSUNG_IR_CONTROL_CLUSTER_ID,
     ZOSUNG_IR_SEND_COMMAND_ID,
 )

@@ -58,7 +58,7 @@ Only place valid `.png` files in `brand/`; `hassfest` validates all files inside
 
 ## Development & Testing
 
-This project uses [`uv`](https://docs.astral.sh/uv/) and Python 3.13+:
+This project uses [`uv`](https://docs.astral.sh/uv/) and Python 3.14+:
 
 ```bash
 # Install development dependencies (pytest, pytest-homeassistant-custom-component, ruff)

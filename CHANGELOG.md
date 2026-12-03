@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- UI configuration flow (`config_flow.py`) with a ZHA device selector, manual Zigbee IEEE fallback, optional name override, and English translations (`strings.json`, `translations/en.json`).
+- Config entry setup and unload (`async_setup_entry` / `async_unload_entry`) alongside existing YAML platform support.
+
 ## [1.0.0] - 2026-12-03
 
 ### Added

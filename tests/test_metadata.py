@@ -81,6 +81,7 @@ class TestMetadata(unittest.TestCase):
         data = json.loads(manifest_path.read_text(encoding="utf-8"))
         self.assertIsInstance(data, dict)
         self.assertEqual(data.get("domain"), DOMAIN)
+        self.assertIs(data.get("config_flow"), True)
         self.assertIn("zha", data.get("dependencies", []))
 
         missing = REQUIRED_MANIFEST_KEYS - set(data.keys())
@@ -113,13 +114,10 @@ class TestMetadata(unittest.TestCase):
         width, height = struct.unpack("!II", header[16:24])
         self.assertEqual((width, height), (256, 256))
 
-    def test_translations_parity_if_present(self) -> None:
-        """Verify strings.json and translations/en.json match when present."""
+    def test_translations_parity(self) -> None:
+        """Verify strings.json and translations/en.json exist and match."""
         strings_path = INTEGRATION_DIR / "strings.json"
         en_path = INTEGRATION_DIR / "translations" / "en.json"
-
-        if not strings_path.exists() and not en_path.exists():
-            return
 
         self.assertTrue(strings_path.is_file(), "strings.json must exist")
         self.assertTrue(en_path.is_file(), "translations/en.json must exist")

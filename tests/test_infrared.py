@@ -1,17 +1,23 @@
-"""Tests for the Tuya Zigbee IR platform."""
+"""Tests for the Tuya Zigbee IR platform and config entry setup."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from unittest.mock import MagicMock
 
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import async_mock_service
+from homeassistant.helpers import entity_registry as er
+from pytest_homeassistant_custom_component.common import (
+    MockConfigEntry,
+    async_mock_service,
+)
 
 from custom_components.tuya_zigbee_ir_custom.const import (
     CONF_IEEE,
     DEFAULT_ENDPOINT_ID,
+    DOMAIN,
     ZOSUNG_IR_CONTROL_CLUSTER_ID,
     ZOSUNG_IR_SEND_COMMAND_ID,
 )
@@ -28,6 +34,39 @@ class FakeTiming:
 
     high_us: int
     low_us: int
+
+
+async def test_setup_entry_and_unload(
+    hass: HomeAssistant,
+    mock_zha_dependency: None,
+) -> None:
+    """Test setting up from a config entry creates the entity and unloads cleanly."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="Living Room IR",
+        data={
+            CONF_IEEE: "aabbccddeeff0011",
+            CONF_NAME: "Living Room IR",
+        },
+        unique_id="aabbccddeeff0011",
+    )
+    entry.add_to_hass(hass)
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert entry.state is ConfigEntryState.LOADED
+
+    entity_id = er.async_get(hass).async_get_entity_id(
+        "infrared", DOMAIN, "tuya_ir_aabbccddeeff0011"
+    )
+    assert entity_id is not None
+    assert hass.states.get(entity_id) is not None
+
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert entry.state is ConfigEntryState.NOT_LOADED
 
 
 async def test_setup_platform_normalizes_ieee(hass: HomeAssistant) -> None:

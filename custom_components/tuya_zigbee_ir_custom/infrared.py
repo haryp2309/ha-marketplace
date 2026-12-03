@@ -7,6 +7,7 @@ from typing import Any
 
 import voluptuous as vol
 from homeassistant.components.infrared import InfraredCommand, InfraredEntity
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
@@ -22,6 +23,7 @@ from .const import (
     ZHA_DOMAIN,
     ZOSUNG_IR_CONTROL_CLUSTER_ID,
     ZOSUNG_IR_SEND_COMMAND_ID,
+    normalize_ieee,
 )
 from .encoding import encode_tuya_ir
 
@@ -35,6 +37,18 @@ PLATFORM_SCHEMA = cv.PLATFORM_SCHEMA.extend(
 )
 
 
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: ConfigEntry,
+    async_add_entities: AddEntitiesCallback,
+) -> None:
+    """Set up Tuya Zigbee IR entity from a config entry."""
+    ieee = normalize_ieee(entry.data[CONF_IEEE])
+    name = entry.data.get(CONF_NAME, entry.title or DEFAULT_NAME)
+
+    async_add_entities([TuyaZigbeeIREmitter(ieee, name)])
+
+
 async def async_setup_platform(
     hass: HomeAssistant,
     config: ConfigType,
@@ -42,7 +56,7 @@ async def async_setup_platform(
     discovery_info: DiscoveryInfoType | None = None,
 ) -> None:
     """Set up Tuya Zigbee IR entity from YAML."""
-    ieee = config[CONF_IEEE].lower().replace(":", "").replace(" ", "")
+    ieee = normalize_ieee(config[CONF_IEEE])
     name = config.get(CONF_NAME, DEFAULT_NAME)
 
     async_add_entities([TuyaZigbeeIREmitter(ieee, name)])

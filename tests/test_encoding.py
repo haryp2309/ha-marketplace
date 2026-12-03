@@ -3,13 +3,29 @@
 from __future__ import annotations
 
 import base64
+import importlib.util
 import unittest
 from dataclasses import dataclass
+from pathlib import Path
 
-from custom_components.tuya_zigbee_ir_custom.encoding import (
-    compress_tuya_block,
-    encode_tuya_ir,
-)
+try:
+    from custom_components.tuya_zigbee_ir_custom.encoding import (
+        compress_tuya_block,
+        encode_tuya_ir,
+    )
+except ModuleNotFoundError:
+    _ENCODING_PATH = (
+        Path(__file__).resolve().parent.parent
+        / "custom_components"
+        / "tuya_zigbee_ir_custom"
+        / "encoding.py"
+    )
+    _SPEC = importlib.util.spec_from_file_location("encoding", _ENCODING_PATH)
+    assert _SPEC is not None and _SPEC.loader is not None
+    _MOD = importlib.util.module_from_spec(_SPEC)
+    _SPEC.loader.exec_module(_MOD)
+    compress_tuya_block = _MOD.compress_tuya_block
+    encode_tuya_ir = _MOD.encode_tuya_ir
 
 
 @dataclass

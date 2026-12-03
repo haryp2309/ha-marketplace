@@ -1,0 +1,29 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Tuya Zigbee IR Controller",
+        "description": "Select your ZHA Zigbee IR controller device, or enter its Zigbee IEEE address manually.",
+        "data": {
+          "device_id": "ZHA device",
+          "ieee": "Zigbee IEEE address (manual fallback)",
+          "name": "Name"
+        },
+        "data_description": {
+          "device_id": "Pick the paired Tuya/Zosung IR device from ZHA.",
+          "ieee": "16-character hex IEEE address (colons are optional), used if no ZHA device is selected.",
+          "name": "Optional friendly name for the infrared entity."
+        }
+      }
+    },
+    "error": {
+      "device_not_found": "Selected ZHA device could not be found.",
+      "no_zigbee_ieee": "Selected device does not expose a valid Zigbee IEEE address.",
+      "invalid_ieee": "Enter a valid 16-hex-character Zigbee IEEE address.",
+      "missing_device_or_ieee": "Select a ZHA device or enter a Zigbee IEEE address."
+    },
+    "abort": {
+      "already_configured": "This Zigbee IR controller is already configured."
+    }
+  }
+}

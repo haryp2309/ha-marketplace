@@ -32,7 +32,15 @@ It translates `InfraredCommand` raw timings into Tuya's base64 literal-block pay
 
 ## Configuration
 
-Add the `tuya_zigbee_ir_custom` platform under `infrared:` in your `configuration.yaml`:
+### UI Configuration (Recommended)
+
+1. Go to **Settings → Devices & services → Add integration**.
+2. Search for **HA Tuya Zigbee IR Integration**.
+3. Pick your paired IR controller from the **ZHA device** dropdown (its Zigbee IEEE address is extracted automatically), or enter the **Zigbee IEEE address** manually and optionally customize the entity **Name**.
+
+### YAML Configuration (Optional)
+
+You can also configure the `tuya_zigbee_ir_custom` platform under `infrared:` in `configuration.yaml`:
 
 ```yaml
 infrared:

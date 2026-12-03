@@ -8,6 +8,7 @@ requires-python = ">=3.14"
 
 [dependency-groups]
 dev = [
+  "infrared-protocols",
   "pytest>=8.0",
   "pytest-homeassistant-custom-component",
   "ruff>=0.9",
